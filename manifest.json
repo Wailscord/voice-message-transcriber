@@ -1,0 +1,237 @@
+{
+  "$schema": "https://wailscord.github.io/app/manifest.schema.json",
+  "api": 1,
+  "id": "voice-message-transcriber",
+  "name": "VoiceMessageTranscriber",
+  "version": "1.0.0",
+  "description": "Turns voice messages into text on your own device. The first time it downloads a speech model.",
+  "author": "Wailscord",
+  "permissions": [
+    "discord.read",
+    "network",
+    "storage"
+  ],
+  "settings": [
+    {
+      "key": "model",
+      "label": "Model",
+      "description": "A bigger model understands more and takes longer.",
+      "type": "select",
+      "options": [
+        {
+          "value": "tiny",
+          "label": "Tiny, 41 MB"
+        },
+        {
+          "value": "base",
+          "label": "Base, 77 MB"
+        },
+        {
+          "value": "small",
+          "label": "Small, 249 MB"
+        }
+      ],
+      "default": "base"
+    },
+    {
+      "key": "language",
+      "label": "Spoken language",
+      "type": "select",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Detect it"
+        },
+        {
+          "value": "en",
+          "label": "English"
+        },
+        {
+          "value": "sk",
+          "label": "Slovak"
+        },
+        {
+          "value": "cs",
+          "label": "Czech"
+        },
+        {
+          "value": "de",
+          "label": "German"
+        },
+        {
+          "value": "fr",
+          "label": "French"
+        },
+        {
+          "value": "es",
+          "label": "Spanish"
+        },
+        {
+          "value": "it",
+          "label": "Italian"
+        },
+        {
+          "value": "pt",
+          "label": "Portuguese"
+        },
+        {
+          "value": "pl",
+          "label": "Polish"
+        },
+        {
+          "value": "nl",
+          "label": "Dutch"
+        },
+        {
+          "value": "hu",
+          "label": "Hungarian"
+        },
+        {
+          "value": "uk",
+          "label": "Ukrainian"
+        },
+        {
+          "value": "ru",
+          "label": "Russian"
+        },
+        {
+          "value": "ja",
+          "label": "Japanese"
+        },
+        {
+          "value": "ko",
+          "label": "Korean"
+        },
+        {
+          "value": "zh",
+          "label": "Chinese"
+        },
+        {
+          "value": "tr",
+          "label": "Turkish"
+        },
+        {
+          "value": "ar",
+          "label": "Arabic"
+        },
+        {
+          "value": "sv",
+          "label": "Swedish"
+        },
+        {
+          "value": "da",
+          "label": "Danish"
+        },
+        {
+          "value": "no",
+          "label": "Norwegian"
+        },
+        {
+          "value": "fi",
+          "label": "Finnish"
+        },
+        {
+          "value": "ro",
+          "label": "Romanian"
+        },
+        {
+          "value": "bg",
+          "label": "Bulgarian"
+        },
+        {
+          "value": "hr",
+          "label": "Croatian"
+        },
+        {
+          "value": "sr",
+          "label": "Serbian"
+        },
+        {
+          "value": "sl",
+          "label": "Slovenian"
+        },
+        {
+          "value": "el",
+          "label": "Greek"
+        },
+        {
+          "value": "he",
+          "label": "Hebrew"
+        },
+        {
+          "value": "hi",
+          "label": "Hindi"
+        },
+        {
+          "value": "id",
+          "label": "Indonesian"
+        },
+        {
+          "value": "vi",
+          "label": "Vietnamese"
+        },
+        {
+          "value": "th",
+          "label": "Thai"
+        }
+      ],
+      "default": "auto"
+    },
+    {
+      "key": "translate",
+      "label": "Translate to English",
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "automatic",
+      "label": "Transcribe without asking",
+      "description": "Transcribes voice messages as soon as they appear.",
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "timestamps",
+      "label": "Show times",
+      "type": "bool",
+      "default": false
+    }
+  ],
+  "tools": [
+    {
+      "name": "transcribe",
+      "title": "Transcribe voice message",
+      "description": "Returns the text of a voice message, transcribed on the user's device. The first call can take minutes, because it downloads the speech model.",
+      "class": "read",
+      "frontend": true,
+      "input": {
+        "type": "object",
+        "required": [
+          "message"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "message": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 2,
+            "maxItems": 2,
+            "description": "Channel ID and message ID"
+          }
+        }
+      },
+      "references": [
+        {
+          "argument": "message",
+          "kind": "message"
+        }
+      ]
+    }
+  ],
+  "frontend": "dist/index.js",
+  "styles": [
+    "dist/style.css"
+  ]
+}
