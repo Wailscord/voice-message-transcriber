@@ -3,8 +3,8 @@
   "api": 1,
   "id": "voice-message-transcriber",
   "name": "VoiceMessageTranscriber",
-  "version": "1.0.0",
-  "description": "Turns voice messages into text on your own device. The first time it downloads a speech model.",
+  "version": "1.0.1",
+  "description": "Turns voice messages into text on your own device.",
   "author": "Wailscord",
   "permissions": [
     "discord.read",
